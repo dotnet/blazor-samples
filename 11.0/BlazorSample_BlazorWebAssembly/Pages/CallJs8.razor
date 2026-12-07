@@ -46,6 +46,7 @@
     {
         if (mapInstance is not null)
         {
+            await mapInstance.InvokeVoidAsync("remove");
             await mapInstance.DisposeAsync();
         }
 
