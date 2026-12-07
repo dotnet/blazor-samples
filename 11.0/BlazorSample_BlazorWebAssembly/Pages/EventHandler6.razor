@@ -1,6 +1,4 @@
 @page "/event-handler-6"
-@implements IAsyncDisposable
-@inject IJSRuntime JS
 
 <PageTitle>Event Handler 6</PageTitle>
 
@@ -11,38 +9,18 @@
 <p>
     <label>
         Count of '+' key presses: 
-        <input @ref="input" value="@count" @onkeydown="KeyHandler" />
+        <input value="@count" @onkeydown="KeyHandler" @onkeydown:preventDefault />
     </label>
 </p>
 
 @code {
     private int count = 0;
-    private ElementReference input;
-    private IJSObjectReference? module;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            module = await JS.InvokeAsync<IJSObjectReference>("import",
-                "./Pages/EventHandler6.razor.js");
-            await module.InvokeVoidAsync("preventPlusDefault", input);
-        }
-    }
 
     private void KeyHandler(KeyboardEventArgs e)
     {
         if (e.Key == "+")
         {
             count++;
-        }
-    }
-
-    async ValueTask IAsyncDisposable.DisposeAsync()
-    {
-        if (module is not null)
-        {
-            await module.DisposeAsync();
         }
     }
 }
