@@ -16,9 +16,9 @@ public class TimerService(NotifierService notifier,
             timer = new(heartbeatTickRate);
             logger.LogInformation("Started");
 
-            using (timer)
+            using (var runningTimer = timer)
             {
-                while (await timer.WaitForNextTickAsync())
+                while (await runningTimer.WaitForNextTickAsync())
                 {
                     elapsedCount += 1;
                     await notifier.Update("elapsedCount", elapsedCount);
