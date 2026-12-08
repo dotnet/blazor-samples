@@ -12,14 +12,15 @@
         </label>
     </div>
     <div>
-        <button type="submit" disabled="@formInvalid">Submit</button>
+        <button type="submit"
+            disabled="@(formInvalid || editContext!.IsValidationPending())">
+            Submit
+        </button>
     </div>
 </EditForm>
 
 @code {
     private bool formInvalid = false;
-    private bool validationInProgress;
-    private bool validationRequested;
     private bool disposed;
     private EditContext? editContext;
 
@@ -38,40 +39,20 @@
                 ProductionDate = new DateTime(2245, 4, 11)
             };
         editContext = new(Model);
-        editContext.OnFieldChanged += HandleFieldChanged;
+        editContext.OnFieldChanged +=
+            async (sender, e) => await HandleFieldChanged(sender, e);
     }
 
-    private async void HandleFieldChanged(object? sender, FieldChangedEventArgs e)
+    private async Task HandleFieldChanged(object? sender, FieldChangedEventArgs e)
     {
         if (editContext is null || disposed)
         {
             return;
         }
 
-        validationRequested = true;
-        formInvalid = true;
-        StateHasChanged();
-
-        if (validationInProgress)
-        {
-            return;
-        }
-
-        validationInProgress = true;
-
         try
         {
-            do
-            {
-                validationRequested = false;
-                var isValid = await editContext.ValidateAsync();
-
-                if (!validationRequested && !disposed)
-                {
-                    formInvalid = !isValid;
-                }
-            }
-            while (validationRequested && !disposed);
+            formInvalid = !(await editContext.ValidateAsync());
         }
         catch (Exception ex)
         {
@@ -79,8 +60,6 @@
         }
         finally
         {
-            validationInProgress = false;
-
             if (!disposed)
             {
                 StateHasChanged();
@@ -94,9 +73,7 @@
     {
         disposed = true;
 
-        if (editContext is not null)
-        {
-            editContext.OnFieldChanged -= HandleFieldChanged;
-        }
+        editContext!.OnFieldChanged -=
+            async (sender, e) => await HandleFieldChanged(sender, e);
     }
 }
