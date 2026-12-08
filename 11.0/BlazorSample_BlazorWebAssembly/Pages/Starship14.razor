@@ -12,16 +12,12 @@
         </label>
     </div>
     <div>
-        <button type="submit"
-            disabled="@(formInvalid || editContext!.IsValidationPending())">
-            Submit
-        </button>
+        <button type="submit" disabled="@formInvalid">Submit</button>
     </div>
 </EditForm>
 
 @code {
     private bool formInvalid = false;
-    private bool disposed;
     private EditContext? editContext;
 
     [SupplyParameterFromForm]
@@ -39,31 +35,15 @@
                 ProductionDate = new DateTime(2245, 4, 11)
             };
         editContext = new(Model);
-        editContext.OnFieldChanged +=
-            async (sender, e) => await HandleFieldChanged(sender, e);
+        editContext.OnFieldChanged += HandleFieldChanged;
     }
 
-    private async Task HandleFieldChanged(object? sender, FieldChangedEventArgs e)
+    private void HandleFieldChanged(object? sender, FieldChangedEventArgs e)
     {
-        if (editContext is null || disposed)
+        if (editContext is not null)
         {
-            return;
-        }
-
-        try
-        {
-            formInvalid = !(await editContext.ValidateAsync());
-        }
-        catch (Exception ex)
-        {
-            await DispatchExceptionAsync(ex);
-        }
-        finally
-        {
-            if (!disposed)
-            {
-                StateHasChanged();
-            }
+            formInvalid = !editContext.Validate();
+            StateHasChanged();
         }
     }
 
@@ -71,9 +51,9 @@
 
     public void Dispose()
     {
-        disposed = true;
-
-        editContext!.OnFieldChanged -=
-            async (sender, e) => await HandleFieldChanged(sender, e);
+        if (editContext is not null)
+        {
+            editContext.OnFieldChanged -= HandleFieldChanged;
+        }
     }
 }
