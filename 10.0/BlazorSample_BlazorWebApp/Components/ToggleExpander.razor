@@ -1,6 +1,10 @@
 <div class="card bg-light mb-3" style="width:30rem">
-    <div @onclick="Toggle" class="card-header">
-        <h2 class="card-title">Toggle (<code>Expanded</code> = @expanded)</h2>
+    <div class="card-header">
+        <h2 class="card-title">
+            <button type="button" @onclick="Toggle" aria-expanded="@expanded">
+                Toggle (<code>Expanded</code> = @expanded)
+             </button>
+        </h2>
     </div>
     @if (expanded)
     {
