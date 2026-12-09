@@ -24,7 +24,7 @@
         if (firstRender)
         {
             module = await JS.InvokeAsync<IJSObjectReference>("import",
-                "./Shared/ListItem2.razor.js");
+                "./Components/ListItem2.razor.js");
 
             objRef = DotNetObjectReference.Create(this);
             await module.InvokeVoidAsync("assignDotNetHelper", elementRef, objRef);
