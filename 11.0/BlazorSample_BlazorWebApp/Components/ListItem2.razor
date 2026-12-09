@@ -50,11 +50,19 @@
 
     async ValueTask IAsyncDisposable.DisposeAsync()
     {
-        if (module is not null)
+        try
         {
-            await module.DisposeAsync();
+            if (module is not null)
+            {
+                await module.DisposeAsync();
+            }
         }
-
-        objRef?.Dispose();
+        catch (JSDisconnectedException)
+        {
+        }
+        finally
+        {
+            objRef?.Dispose();
+        }
     }
 }
