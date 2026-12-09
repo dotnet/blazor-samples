@@ -62,6 +62,13 @@ else
         {
             try
             {
+                if (file.Size > maxFileSize)
+                {
+                    Logger.LogWarning("File: {FileName} exceeds the maximum size " +
+                        "of {MaxFileSize} bytes", file.Name, maxFileSize);
+                    continue;
+                }
+
                 loadedFiles.Add(file);
             }
             catch (Exception ex)
