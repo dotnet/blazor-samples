@@ -2,10 +2,10 @@
 @implements IAsyncDisposable
 
 <li>
-    <span style="font-weight:bold;color:@color" @ref="elementRef"
+    <button type="button" style="font-weight:bold;color:@color" @ref="elementRef"
         @onclick="CallJSToInvokeDotnet">
-        @message
-    </span>
+        @buttonText
+    </button>
     <span style="display:@display">
         Not Updated Yet!
     </span>
@@ -16,7 +16,7 @@
     private DotNetObjectReference<ListItem2>? objRef;
     private ElementReference elementRef;
     private string display = "inline-block";
-    private string message = "Select one of these list items.";
+    private string buttonText = "Select one of these buttons.";
     private string color = "initial";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -40,9 +40,9 @@
     }
 
     [JSInvokable]
-    public void UpdateMessage()
+    public void UpdateListItem()
     {
-        message = "UpdateMessage Called!";
+        buttonText = "UpdateListItem Called!";
         display = "none";
         color = "MediumSeaGreen";
         StateHasChanged();

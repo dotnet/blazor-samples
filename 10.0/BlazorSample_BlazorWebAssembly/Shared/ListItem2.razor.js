@@ -3,5 +3,5 @@ export function assignDotNetHelper(element, dotNetHelper) {
 }
 
 export async function interopCall(element) {
-  await element.dotNetHelper.invokeMethodAsync('UpdateMessage');
+  await element.dotNetHelper.invokeMethodAsync('UpdateListItem');
 }
