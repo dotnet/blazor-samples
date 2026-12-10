@@ -34,9 +34,9 @@
         editContext = new(Model);
     }
 
-    private void Submit()
+    private async Task Submit()
     {
-        if (editContext != null && editContext.Validate())
+        if (await editContext!.ValidateAsync())
         {
             Logger.LogInformation("Submit: Form is valid");
         }
