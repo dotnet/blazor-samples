@@ -4,9 +4,9 @@ public class NotifierService
 {
     public async Task Update(string key, int value)
     {
-        if (Notify != null)
+        if (Notify is { } notify)
         {
-            await Notify.Invoke(key, value);
+            await notify.Invoke(key, value);
         }
     }
 

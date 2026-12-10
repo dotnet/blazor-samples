@@ -7,7 +7,9 @@
 <h1>Background Work Example</h1>
 
 <p>
-    <button @onclick="LongRunningWork">Trigger long running work</button>
+    <button @onclick="LongRunningWork" disabled="@cts.IsCancellationRequested">
+        Trigger long running work
+    </button>
     <button @onclick="Dispose">Trigger Disposal</button>
 </p>
 <p>Study logged messages in the console.</p>
