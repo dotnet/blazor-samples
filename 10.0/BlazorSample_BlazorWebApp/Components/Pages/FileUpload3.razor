@@ -80,7 +80,6 @@ else
                     totalRead += bytesRead;
                     await writeStream.WriteAsync(buffer, 0, bytesRead);
                     progressPercent = Decimal.Divide(totalRead, file.Size);
-                    StateHasChanged();
                 }
 
                 loadedFiles.Add(file);
